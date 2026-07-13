@@ -3,85 +3,308 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>เรียนภาษาจีนด้วย AI - เรียนง่าย ได้ผลไว</title>
+    <title>AI Chinese Learning Center | เรียนภาษาจีนด้วย AI</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { line-height: 1.6; color: #333; }
-        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-        header { background: linear-gradient(135deg, #c41e3a, #ff6b6b); color: white; padding: 4rem 0; text-align: center; }
-        header h1 { font-size: 2.8rem; margin-bottom: 1rem; }
-        header p { font-size: 1.2rem; margin-bottom: 2rem; }
-        .btn { display: inline-block; padding: 0.8rem 2rem; background: white; color: #c41e3a; text-decoration: none; border-radius: 50px; font-weight: bold; transition: 0.3s; }
-        .btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
-        section { padding: 3rem 0; }
-        h2 { text-align: center; font-size: 2rem; margin-bottom: 2.5rem; color: #c41e3a; }
-        .feature { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
-        .card { background: #f9f9f9; padding: 2rem; border-radius: 10px; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
-        .card h3 { margin: 1rem 0; color: #c41e3a; }
-        .ai-use { background: #fff5f5; }
-        footer { background: #333; color: white; text-align: center; padding: 2rem 0; }
-        .personal-link { margin-top: 1.5rem; }
-        .personal-link a { color: #ffd700; font-weight: bold; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #c41e3a;
+            --secondary: #ff6b6b;
+            --light: #fff5f5;
+            --dark: #333;
+            --white: #ffffff;
+            --pink: #ff69b4;
+        }
+
+        body {
+            line-height: 1.7;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ส่วนหัว */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 4.5rem 0;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2.2rem;
+            background: var(--white);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        /* ส่วนเนื้อหา */
+        section {
+            padding: 3.5rem 0;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2.5rem;
+            color: var(--primary);
+            position: relative;
+        }
+
+        h2::after {
+            content: "";
+            width: 80px;
+            height: 3px;
+            background: var(--secondary);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin: 1rem 0;
+            font-size: 1.3rem;
+        }
+
+        .ai-section {
+            background: var(--light);
+        }
+
+        /* ส่วนข้อมูลผู้จัดทำ */
+        .owner-section {
+            background: #fff9fc;
+        }
+        .owner-card {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+        .owner-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid var(--pink);
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+        }
+        .owner-name {
+            font-size: 1.8rem;
+            color: var(--pink);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        .info-block {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            text-align: left;
+        }
+        .info-block h3 {
+            color: var(--pink);
+            margin-bottom: 0.8rem;
+            text-align: center;
+        }
+        .info-block p {
+            margin: 0.5rem 0;
+            padding-left: 1rem;
+            font-size: 1.05rem;
+        }
+
+        /* ส่วนท้าย */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2.5rem 0;
+        }
+
+        .personal-link {
+            margin-top: 1.5rem;
+        }
+
+        .personal-link a {
+            color: #ffd700;
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .personal-link a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        /* รองรับมือถือ */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.9rem;
+            }
+            h2 {
+                font-size: 1.6rem;
+            }
+            .owner-name {
+                font-size: 1.4rem;
+            }
+            .owner-avatar {
+                width: 150px;
+                height: 150px;
+            }
+        }
     </style>
 </head>
 <body>
+    <!-- ส่วนหัวหน้าเว็บ -->
     <header>
         <div class="container">
             <h1>เรียนภาษาจีนอย่างไร้ขีดจำกัดด้วย AI</h1>
-            <p>ปรับแต่งการเรียนให้ตรงใจคุณ ฝึกพูด-ฟัง-อ่าน-เขียนได้ทุกที่ทุกเวลา โดยผู้เชี่ยวชาญ</p>
+            <p>AI Chinese Learning Center — ปรับแต่งการเรียนให้ตรงใจคุณ ฝึกทุกทักษะได้ทุกที่ทุกเวลา</p>
             <a href="#about" class="btn">เรียนรู้เพิ่มเติม</a>
         </div>
     </header>
 
+    <!-- เกี่ยวกับธุรกิจ -->
     <section id="about">
         <div class="container">
-            <h2>เกี่ยวกับธุรกิจ</h2>
-            <div class="feature">
+            <h2>เกี่ยวกับเรา</h2>
+            <div class="grid">
                 <div class="card">
-                    <h3>ธุรกิจคืออะไร</h3>
-                    <p>บริการสอนภาษาจีนออนไลน์ที่นำเทคโนโลยี AI มาช่วยออกแบบการเรียนให้เหมาะกับแต่ละบุคคล</p>
+                    <h3>ธุรกิจของเรา</h3>
+                    <p>บริการสอนภาษาจีนออนไลน์ที่นำเทคโนโลยี Generative AI มาช่วยสร้างประสบการณ์การเรียนที่ปรับแต่งให้เหมาะกับแต่ละบุคคลอย่างเต็มรูปแบบ</p>
                 </div>
                 <div class="card">
                     <h3>กลุ่มเป้าหมาย</h3>
-                    <p>ผู้เรียนทุกวัย ทุกระดับความรู้ ที่ต้องการเรียนภาษาจีนเพื่อการศึกษา ทำงาน หรือท่องเที่ยว</p>
+                    <p>นักเรียน นักศึกษา บุคคลทำงาน และผู้สนใจทั่วไป ทุกระดับความรู้ ตั้งแต่เริ่มต้นจนถึงระดับสูง</p>
                 </div>
                 <div class="card">
-                    <h3>จุดเด่นของเรา</h3>
-                    <p>เรียนได้ตลอด 24 ชม. เนื้อหาตรงความต้องการ ค่าใช้จ่ายประหยัด มีระบบแก้ไขข้อผิดพลาดทันที</p>
+                    <h3>จุดเด่นหลัก</h3>
+                    <p>ค่าเรียนประหยัด เรียนได้ตลอด 24 ชม. มีระบบแก้ไขข้อผิดพลาดทันที และเนื้อหาตรงกับเป้าหมายของคุณ</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="ai-use">
+    <!-- การใช้งาน AI -->
+    <section class="ai-section">
         <div class="container">
-            <h2>การนำ Generative AI มาใช้งาน</h2>
-            <div class="feature">
+            <h2>วิธีนำ AI มาใช้งาน</h2>
+            <div class="grid">
                 <div class="card">
-                    <h3>สร้างสื่อการเรียน</h3>
-                    <p>AI ช่วยเขียนบทเรียน คำศัพท์ และแบบฝึกหัด ให้เหมาะกับระดับของผู้เรียนแต่ละคน</p>
+                    <h3>📝 สร้างเนื้อหาเรียน</h3>
+                    <p>ใช้ ChatGPT ช่วยเขียนบทเรียน คำศัพท์ แบบฝึกหัด และแก้ไขข้อผิดพลาดทางไวยากรณ์</p>
                 </div>
                 <div class="card">
-                    <h3>ฝึกฝนการใช้งาน</h3>
-                    <p>จำลองสถานการณ์สนทนาจริง ตรวจแก้ประโยคและการออกเสียง พร้อมให้คำแนะนำทันที</p>
+                    <h3>🖼️ สื่อการสอน</h3>
+                    <p>ใช้ DALL-E สร้างภาพประกอบ อินโฟกราฟิก ให้เข้าใจง่ายและน่าสนใจยิ่งขึ้น</p>
                 </div>
                 <div class="card">
-                    <h3>วัดผลประเมินผล</h3>
-                    <p>สร้างข้อสอบ ตรวจข้อสอบ และสรุปจุดที่ต้องปรับปรุงให้เห็นภาพชัดเจน</p>
+                    <h3>📊 ประเมินผล</h3>
+                    <p>วิเคราะห์ความคืบหน้า จุดที่ต้องปรับปรุง และแสดงผลในรูปแบบกราฟที่เข้าใจง่าย</p>
                 </div>
                 <div class="card">
-                    <h3>ออกแบบสื่อ</h3>
-                    <p>สร้างภาพประกอบ สื่อการสอนต่างๆ ให้น่าสนใจและเข้าใจง่ายยิ่งขึ้น</p>
+                    <h3>🗣️ ฝึกสนทนา</h3>
+                    <p>จำลองสถานการณ์สนทนาจริง แก้ไขการออกเสียงและการใช้คำทันที</p>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- ส่วนข้อมูลผู้จัดทำโครงการ -->
+    <section class="owner-section">
+        <div class="container">
+            <h2>ข้อมูลผู้จัดทำโครงการ</h2>
+            <div class="owner-card">
+                <!-- 📸 ใส่รูปโปรไฟล์ของคุณ: อัพโหลดรูปนี้ขึ้น GitHub แล้วเอาลิงก์มาใส่ใน src ตรงนี้ หรืออัพโหลดไปที่บริการเก็บรูปภาพอื่นๆ -->
+                <img src="https://i.imgur.com/8ZkX7Lh.jpg" alt="รูปประจำตัว Vijittra Jongpattanasinsuk" class="owner-avatar">
+                <h3 class="owner-name">✨ Vijittra Jongpattanasinsuk | 6657100094 ✨</h3>
+
+                <div class="info-block">
+                    <h3>🎓 การศึกษา</h3>
+                    <p>Panyapiwat Institute of Management, Nonthaburi</p>
+                </div>
+
+                <div class="info-block">
+                    <h3>💡 ทักษะ</h3>
+                    <p>• ภาษาจีน: ระดับกลาง (HSK 4)</p>
+                    <p>• ภาษาอังกฤษ: ระดับกลาง (CEFR B1)</p>
+                    <p>• คอมพิวเตอร์: ใช้งานโปรแกรมต่างๆ ได้ดี</p>
+                </div>
+
+                <div class="info-block">
+                    <h3>📌 รายละเอียดโครงการ</h3>
+                    <p>วิชา: เทคโนโลยีปัญญาประดิษฐ์</p>
+                    <p>ประเภทงาน: Final Project ดำเนินงานด้วยตนเอง</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ท้ายหน้าเว็บ -->
     <footer>
         <div class="container">
-            <p>© 2026 เรียนภาษาจีนด้วย AI | Final Project วิชาเทคโนโลยีปัญญาประดิษฐ์</p>
+            <p>© 2026 AI Chinese Learning Center | Final Project วิชาเทคโนโลยีปัญญาประดิษฐ์</p>
             <div class="personal-link">
-                <a href="ใส่ลิงก์หน้า Personal Page ของคุณตรงนี้">👉 กลับไปยังหน้าโปรไฟล์ของฉัน</a>
+                <!-- อย่าลืมใส่ลิงก์หน้าโปรไฟล์ของคุณตรงนี้ -->
+                <a href="ใส่ลิงก์หน้าโปรไฟล์ของคุณตรงนี้">👉 กลับไปยังหน้าโปรไฟล์ของฉัน</a>
             </div>
         </div>
     </footer>
